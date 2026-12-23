@@ -125,5 +125,171 @@
   const aiToggle = document.getElementById("aiToggle");
   const aiBox = document.getElementById("aiBox");
   const aiForm = document.getElementById("
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UP Board Exam</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background-color: #f4f6f9;
+      color: #222;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      color: #0d47a1;
+      margin-top: 0;
+    }
+    .ai-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: #0d47a1;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 9999;
+    }
+    .ai-box {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 72px;
+      width: 300px;
+      max-width: calc(100vw - 36px);
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      z-index: 9999;
+      font-family: Arial, sans-serif;
+    }
+    .ai-head {
+      background: #0d47a1;
+      color: #fff;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    .ai-msgs {
+      height: 210px;
+      overflow-y: auto;
+      padding: 10px;
+      font-size: 13px;
+      color: #222;
+    }
+    .ai-msg {
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f1f5f9;
+    }
+    .ai-msg.user {
+      background: #dbeafe;
+      text-align: right;
+    }
+    .ai-form {
+      display: flex;
+      border-top: 1px solid #e5e7eb;
+    }
+    .ai-form input {
+      flex: 1;
+      border: none;
+      padding: 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .ai-form button {
+      border: none;
+      background: #0d47a1;
+      color: #fff;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome to UP Board</h1>
+    <p>यहाँ UP Board परीक्षा से जुड़ी जानकारी, नोटिस और अपडेट मिलेंगे।</p>
+  </div>
+
+  <button class="ai-btn" id="aiToggle" type="button">UP Board AI</button>
+
+  <div class="ai-box" id="aiBox">
+    <div class="ai-head">UP Board सहायता</div>
+    <div class="ai-msgs" id="aiMsgs">
+      <div class="ai-msg">नमस्ते! टाइमटेबल, एडमिट कार्ड या रिजल्ट के बारे में पूछें।</div>
+    </div>
+    <form class="ai-form" id="aiForm">
+      <input id="aiInput" type="text" placeholder="सवाल लिखें..." required />
+      <button type="submit">भेजें</button>
+    </form>
+  </div>
+
+  <script>
+    const aiToggle = document.getElementById("aiToggle");
+    const aiBox = document.getElementById("aiBox");
+    const aiForm = document.getElementById("aiForm");
+    const aiInput = document.getElementById("aiInput");
+    const aiMsgs = document.getElementById("aiMsgs");
+
+    aiToggle.addEventListener("click", () => {
+      const isOpen = aiBox.style.display === "block";
+      aiBox.style.display = isOpen ? "none" : "block";
+    });
+
+    function addMsg(text, type) {
+      const div = document.createElement("div");
+      div.className = type === "user" ? "ai-msg user" : "ai-msg";
+      div.textContent = text;
+      aiMsgs.appendChild(div);
+      aiMsgs.scrollTop = aiMsgs.scrollHeight;
+    }
+
+    function getReply(q) {
+      const text = q.toLowerCase();
+      if (text.includes("टाइम") || text.includes("scheme") || text.includes("डेट")) {
+        return "टाइमटेबल और स्कीम के लिए upmsp.edu.in पर ऑफिशियल नोटिस चेक करें।";
+      }
+      if (text.includes("एडमिट") || text.includes("admit")) {
+        return "एडमिट कार्ड स्कूल के माध्यम से मिलता है, ऑनलाइन विवरण के लिए UPMSP पोर्टल देखें।";
+      }
+      if (text.includes("रिजल्ट") || text.includes("result")) {
+        return "रिजल्ट घोषित होने पर upmsp.edu.in या results.upmsp.edu.in पर रोल नंबर से देखें।";
+      }
+      return "अभी ई बेसिक सहायक बा। लाइव AI जवाब खातिर backend या Netlify Function जोड़े के पड़ी।";
+    }
+
+    aiForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = aiInput.value.trim();
+      if (!q) return;
+      addMsg(q, "user");
+      aiInput.value = "";
+      setTimeout(() => {
+        addMsg(getReply(q), "bot");
+      }, 250);
+    });
+  </script>
+</body>
+</html>
 
 </html>
