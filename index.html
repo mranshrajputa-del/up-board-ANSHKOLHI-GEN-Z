@@ -29,7 +29,7 @@
                 messages.innerHTML += `<p><b>आप:</b> ${input.value}</p>`;
                 input.value = "" 
                 const userText = input.value.trim() 
-fetch('/api/chat', {
+fetch('/api//.netlify/functions/openai', {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json'
