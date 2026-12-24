@@ -8,10 +8,10 @@ if (event.httpMethod !== "POST") {
 return { statusCode: 405, body: "Method Not Allowed" };
 }
 try {
-const { messages } = JSON.parse(event.body);
+const { message } = JSON.parse(event.body);
 const response = await openai.chat.completions.create({
 model: "gpt-3.5-turbo",
-messages,
+message,
 });
 return {
 statusCode: 200,
