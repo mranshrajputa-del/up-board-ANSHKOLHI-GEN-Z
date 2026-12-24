@@ -27,8 +27,23 @@
             const messages = document.getElementById('messages');
             if (input.value.trim() !== "") {
                 messages.innerHTML += `<p><b>आप:</b> ${input.value}</p>`;
-                input.value = "";
-                // यहाँ AI बैकएंड कॉल का फंक्शन जुड़ेगा
+                input.value = "" 
+                const userText = input.value.trim() 
+fetch('/api/chat', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify({ message: userText })
+})
+  .then(res => res.json())
+  .then(data => {
+    messages.innerHTML += `<p><b>AI:</b> ${data.reply}</p>`;
+  })
+  .catch(err => {
+    messages.innerHTML += `<p><b>Error:</b> जवाब नहीं मिल पाया।</p>`;
+  });
+
             }
         }
     </script>
