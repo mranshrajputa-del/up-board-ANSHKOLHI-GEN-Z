@@ -1,1 +1,37 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>UP Board AI</title>
+    <style>
+        .chat-box { width: 300px; border: 1px solid #ccc; position: fixed; bottom: 20px; right: 20px; display: none; background: #fff; }
+        .chat-messages { height: 200px; overflow-y: scroll; padding: 10px; }
+        .input-area { display: flex; border-top: 1px solid #ccc; padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <button onclick="document.getElementById('chatBox').style.display='block'">प्रश्न पूछें</button>
+
+    <div id="chatBox" class="chat-box">
+        <div class="chat-messages" id="messages"></div>
+        <div class="input-area">
+            <input type="text" id="userInput" placeholder="अपना सवाल लिखें...">
+            <button onclick="sendMessage()">भेजें</button>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const input = document.getElementById('userInput');
+            const messages = document.getElementById('messages');
+            if (input.value.trim() !== "") {
+                messages.innerHTML += `<p><b>आप:</b> ${input.value}</p>`;
+                input.value = "";
+                // यहाँ AI बैकएंड कॉल का फंक्शन जुड़ेगा
+            }
+        }
+    </script>
+</body>
+</html>
 
